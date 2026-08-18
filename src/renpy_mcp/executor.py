@@ -218,12 +218,15 @@ def exec_rpy(
         status = "OK" if compile_result.get("ok") else "FAILED"
         msg += f" Compile {status}."
 
-    result = {"ok": True, "message": msg, "compile_result": compile_result}
+    ok = True
+    if auto_compile:
+        ok = bool(compile_result and compile_result.get("ok"))
+
+    result = {"ok": ok, "message": msg, "compile_result": compile_result}
     if font_info:
         result["font_setup"] = font_info
 
     return result
-
 
 # ── Insertion helpers ─────────────────────────────────────────────────
 
